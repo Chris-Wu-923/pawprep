@@ -316,11 +316,21 @@
 
   // 示範版的文字解析：把飼主的白話描述對到症狀清單。
   // 本機規則先處理，之後才合併模型結果。
+  function gumAlert(raw) {
+    const t=String(raw).normalize('NFKC').replace(/\s/g,'');
+    const matches=t.matchAll(/(?:牙齦|牙肉|舌頭|舌色|舌)(?:的?顏色|現在|今天|突然|開始|有點|看起來|都|變得|變成|呈現|呈|變|發|泛|很|偏|是|暗|慘|蒼|灰|深){0,6}(?:紫|青|白|灰|藍)/g);
+    for(const m of matches) {
+      if(!/(?:沒有|沒|無|未曾|未|不是|並非|不會|不再|否認)(?:看到|出現|發現|明顯)?$/.test(t.slice(0,m.index))) return m[0];
+    }
+    return '';
+  }
   function parseText(text, species) {
     var found = [];
     var hits = {};
     if (!text) return found;
     var t = String(text).normalize('NFKC').replace(/\s+/g, '');
+    const alert=gumAlert(t);
+    if(alert) {found.push({id:'gums',keyword:alert});hits.gums=true;}
     var counts = /(?:嘔)?吐(?:了)?(\d+|[一二兩三四五六七八九十]+)次/g;
     var count;
     while ((count = counts.exec(t))) {
@@ -334,6 +344,7 @@
     var list = symptomsFor(species);
     for (var i = 0; i < list.length; i++) {
       var s = list[i];
+      if(s.id==="gums") continue;
       for (var k = 0; k < s.kw.length; k++) {
         var kw = s.kw[k];
         var from = 0;
@@ -519,7 +530,7 @@
       lines.push('■ 想問獸醫的問題');
       lines.push(data.questions);
     }
-    return lines.join('\n');
+    lines.push('估算示例，不是餵食或減重指示，請帶給獸醫確認','本作品提供之資訊僅供輔助參考，不能取代獸醫師之診斷、治療或專業建議。貓犬之健康與營養需求可能因個體狀況而異，如有健康疑慮或需要調整飲食與照護方式，請諮詢合格獸醫師。'); return lines.join('\n');
   }
 
   // 離線示例由團隊撰寫。用字元雙連詞的 Dice 相似度做最近鄰分類，低分不猜。
@@ -567,7 +578,7 @@
     const denials=[];
     for(const part of raw.split(/[，。！？、；,;!?\n]/)) {
       const id=nearest(part.trim());
-      if(id && !symptoms.includes(id)) symptoms.push(id);
+      if(id && id!=='gums' && !symptoms.includes(id)) symptoms.push(id);
       for(const s of symptomsFor(species)) for(const word of s.kw.concat(s.id==='vomit_few'?['吐']:[])) {
         const i=part.indexOf(word);
         if(i>=0 && isNegated(part,i) && !(word==='吐' && part.slice(i).startsWith('吐血'))) denials.push(s.id);
@@ -693,13 +704,13 @@
        data.bcs?'BCS '+data.bcs+'/9':'',n?.mer?'估計 / est. '+Math.round(n.mer)+' kcal/day':''].filter(Boolean).join(' · '));
     if(p.diet) lines.push('飲食 / Diet: '+p.diet);
     if(trend) lines.push('濾波估計 / Estimate: '+trend.weight.toFixed(2)+' kg · '+trend.velocity.toFixed(3)+' kg/week'+(trend.outlier?'（待複測 / recheck）':''));
-    lines.push('','A　初篩  /  Assessment', t.title+'  /  '+['Unclassified','Book a visit','See a vet within 24 h','Emergency care now'][t.level],
-      '規則 '+t.floor+' → 最終 '+t.level+'  /  Rule floor → final · '+data.source,
+    lines.push('','A　初篩  /  Assessment', t.title+'  /  '+['Unclassified','Book a visit','See a vet within 24 h','Emergency care now'][t.level??0],
+      t.level===null?'尚未分級':'規則 '+t.floor+' → 最終 '+t.level+'  /  Rule floor → final · '+data.source,
       '','R　就醫與待確認事項  /  Recommendation',
-      ['請洽獸醫確認 / Contact a vet','預約門診 / Arrange a visit','今天聯絡獸醫 / Call a vet today','立即出發，勿等摘要 / Go now, do not wait'][t.level],
+      ['請洽獸醫確認 / Contact a vet','預約門診 / Arrange a visit','今天聯絡獸醫 / Call a vet today','立即出發，勿等摘要 / Go now, do not wait'][t.level??0],
       ...pending.map(k=>asks[k].join(' / ')));
     if(data.questions) lines.push('飼主提問 / Questions: '+data.questions);
-    return lines.join('\n');
+    lines.push('估算示例，不是餵食或減重指示，請帶給獸醫確認','本作品提供之資訊僅供輔助參考，不能取代獸醫師之診斷、治療或專業建議。貓犬之健康與營養需求可能因個體狀況而異，如有健康疑慮或需要調整飲食與照護方式，請諮詢合格獸醫師。'); return lines.join('\n');
   }
   function shortLabel(id) {
     return ({breath:'呼吸異常',urine_block:'排尿困難',vomit_few:'嘔吐',vomit_many:'頻繁嘔吐',lethargy:'精神變差',
@@ -1032,6 +1043,10 @@
       parsed,
       duration: dur ? dur.value : ''
     });
+    if(!ids.length && !aiRisk) {
+      const uncertain=$('freeText').value.trim();
+      return {...base,level:null,floor:null,title:uncertain?'尚未可靠辨識症狀，不能排除急症，請聯絡獸醫':'尚未輸入症狀',action:'請補充症狀或勾選下方項目。如有急症，請立即就醫。'};
+    }
     return {...guard(base,aiRisk),floor:base.level};
   }
 
@@ -1042,9 +1057,9 @@
     var t = currentTriage();
     const lock=$('guard');
     lock.className='level-'+t.level;
-    lock.textContent=t.level||facts?'規則 '+t.floor+' 級　'+(aiRisk?(source.startsWith('Live')?'模型 ':'模擬模型 ')+aiRisk+' 級　':'')+'→　'+t.title+(t.floor>aiRisk&&aiRisk?'　·　已阻擋降級':t.floor===3?'　·　急症鎖定':''):'';
+    lock.textContent=t.level===null?'尚未分級':t.level||facts?'規則 '+t.floor+' 級　'+(aiRisk?(source.startsWith('Live')?'模型 ':'模擬模型 ')+aiRisk+' 級　':'')+'→　'+t.title+(t.floor>aiRisk&&aiRisk?'　·　已阻擋降級':t.floor===3?'　·　急症鎖定':''):'';
     const pre=$('parseResult').querySelector('pre');
-    if(pre&&facts) pre.textContent=JSON.stringify({...facts,risk:aiRisk,ruleFloor:t.floor,finalRisk:t.level},null,2);
+    if(pre&&facts) pre.textContent=JSON.stringify({...facts,risk:t.level===null?null:aiRisk,ruleFloor:t.floor,finalRisk:t.level},null,2);
     out.className = 'triage-card level-' + t.level;
     out.appendChild(el('p', 'triage-level', t.title));
     out.appendChild(el('p', 'triage-action', t.action));
@@ -1065,7 +1080,7 @@
     if (bar) {
       bar.textContent = t.level > 0 ? '目前初篩：' + t.title : '';
       bar.className = 'sticky-level level-' + t.level;
-      bar.hidden = t.level === 0;
+      bar.hidden = !t.level;
     }
   }
 
