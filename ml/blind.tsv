@@ -1,0 +1,162 @@
+# 第二份盲測：程式和模型定稿後才跑，只跑一次。句子和第一組標籤由沒看過訓練資料的 AI 寫，第二組標籤由另一個 AI 獨立標。
+# 欄位：寫的人標的<TAB>另一人標的<TAB>物種<TAB>句子。兩邊都標的才計分。
+breath	breath	cat	我家貓剛剛張嘴在喘欸，像狗那樣，牠平常不會這樣
+none	none	dog	請問明天早上有開嗎？想帶狗打預防針
+itch	itch	dog	狗一直抓肚子 抓到紅紅的 還掉毛
+toxin	toxin	dog	狗偷吃了一整片黑巧克力！！！大概20分鐘前
+vomit_few	vomit_few	cat	貓早上吐了一次毛球，現在照吃照玩
+none	none	cat	想問結紮費用大概多少
+urine_block	urine_block	cat	公貓一直進貓砂盆蹲很久 都尿不出來 從下午到現在
+ear	ear	dog	狗耳朵超臭 一直甩頭
+seizure	seizure	dog	狗狗在抽搐 全身一直抖 口吐白沫 已經兩分鐘
+behavior	behavior	cat	貓最近半夜一直亂叫 吵到全家
+none	none	dog	謝謝醫生昨天幫忙 牠今天活蹦亂跳
+bloat	bloat	dog	大狗吃完飯肚子突然脹好大 一直乾嘔吐不出東西
+diarrhea	diarrhea	dog	軟便兩天了 但吃很好也很皮
+gums,lethargy	gums,lethargy	dog	剛剛翻牠嘴唇看，牙齦白得跟紙一樣，整隻軟軟的沒什麼精神
+lump	lump	dog	狗肚子上有一顆小肉球 好像比上個月大
+none	none	cat	第一次養貓 想問多久要打一次疫苗
+foreign	foreign	cat	貓屁股跑出一條線 我不敢拉
+no_eat	no_eat	cat	貓一整天都沒吃飼料，零食也不要
+trauma	trauma	dog	狗被機車撞到 腳在流血 我們十分鐘到
+none	none	dog	剛剛找不到狗嚇死 原來躲在衣櫃 沒事了
+eye_red	eye_red	cat	牠右眼紅紅的 一直瞇眼
+collapse	collapse	dog	牠剛剛走一走突然倒下去 現在叫不醒 拜託
+drink_more	drink_more	cat	最近貓喝水超多 貓砂一天要換兩次
+blood_gi	blood_gi	dog	狗吐血 鮮紅色的 一小灘
+none	none	cat	貓咪結紮後第三天，傷口看起來乾乾的，吃喝都正常，報平安
+limp_severe	limp_severe	dog	剛剛玩丟球後右前腳完全不敢踩地，舉著走
+hind	hind	cat	貓突然後腳不能動 一直拖著走 還一直叫
+teeth	teeth	dog	口臭好嚴重 牙齒黃黃的都是牙結石
+heat,breath	breath	dog	中午帶去河濱跑完一直大喘 舌頭吐好長 口水狂流
+none	none	dog	上次開的藥吃完了，牠現在都正常，還要回診嗎
+birth	birth	dog	狗在生 已經用力快一小時了都沒出來
+constipation	constipation	cat	貓三天沒大便了 蹲很久都大不出來
+eye_injury	eye_injury	dog	西施眼球突出來了！！被另一隻撞到
+none	none	dog	可以幫我查一下上次驗血報告嗎
+vomit_many	vomit_many	dog	狗從早上吐到現在 至少五次了
+cough	cough	dog	咳嗽好幾天了 一天比一天嚴重 晚上更明顯
+breath,gums	breath,gums	dog	狗狗呼吸好用力 肚子一直大力起伏 舌頭有點紫紫的 怎麼辦
+none	none	cat	沒事沒事 剛剛傳錯 抱歉
+pain	pain	dog	摸牠背的時候會叫 而且一直弓著背
+toxin	toxin	cat	貓咪剛剛咬了花瓶裡的百合葉子，會怎樣嗎
+discharge	discharge	dog	沒結紮的母狗下面有流黃黃的膿 很臭
+urine_block	urine_block	cat	欸欸 我的貓蹲廁所只滴幾滴 一直哀哀叫
+none	none	dog	晚上大概十點過去拿飼料可以嗎
+swelling	swelling	dog	狗臉突然腫起來 眼睛都腫一圈 不知道被什麼叮
+seizure	seizure	cat	貓咪剛剛癲癇發作，大概一分鐘停了，現在看起來還好但我很怕
+urine_blood	urine_blood	cat	貓尿尿有血 尿得出來但一直跑廁所
+none	none	cat	新來的小貓今天都好，吃很多也有大便，謝謝你們
+bloat	bloat	dog	我家德牧肚子鼓起來硬硬的，一直想吐又吐不出來，好急
+sneeze	sneeze	cat	貓一直打噴嚏 有流清清的鼻水 其他都正常
+gums	gums	cat	貓舌頭顏色灰灰的是怎樣？之前都粉紅色
+weight_loss	weight_loss	dog	沒在減肥但這兩個月掉了快兩公斤
+none	none	dog	請問你們有在賣處方飼料腎臟的嗎
+foreign	foreign	dog	狗把整隻襪子吞下去了，剛剛的事
+vomit_few	vomit_few	dog	吐了兩次飼料 吐完一樣搶零食 很有活力
+balance	balance	cat	貓一直歪頭，走路也有點歪歪的
+none	none	dog	剛剛牠好像怪怪的 仔細看又沒事 打擾了
+trauma	trauma	cat	貓從五樓陽台摔下去 現在找到牠了
+lethargy	lethargy	cat	牠這兩天一直躲在床底下 叫牠也不太出來
+prolapse	prolapse	dog	狗大便完屁股有一團紅紅的肉跑出來
+collapse	collapse	cat	貓躺在地上站不起來，眼睛有開但沒反應
+none	none	cat	要幫貓做健康檢查，需要空腹嗎
+jaundice	jaundice	cat	貓耳朵裡面看起來黃黃的 眼白也有點黃
+blood_gi	blood_gi	dog	便便黑黑的像柏油 很臭 今天兩次
+itch	itch	cat	貓一直舔腳腳 舔到毛都禿一塊
+none	none	dog	阿姨想問喔 狗狗洗澡你們這邊有嗎
+hind	hind	cat	後腳摸起來冰冰的，是不是很嚴重？牠剛剛還好好的
+limp_mild	limp_mild	dog	走路右後腳怪怪的 有點跛 但還會踩
+heat,breath,balance	heat,breath,balance	dog	今天好熱 牠在陽台待太久 現在一直喘 站不穩
+none	none	cat	住院的咪咪今天可以探病嗎
+ear	ear	cat	貓一直抓耳朵，裡面黑黑的耳垢很多
+birth	birth	cat	貓生了兩隻之後，到現在三個小時了沒有第三隻，肚子感覺還有
+diarrhea	diarrhea	cat	貓換飼料後拉肚子，精神食慾都還不錯
+eye_injury,eye_red	eye_injury,eye_red	cat	貓跟別隻打架 眼睛被抓傷 一直流淚瞇著
+none	none	dog	我們今天回診改到下週可以嗎
+nosebleed	nosebleed	dog	狗沒撞到但突然流鼻血 一點點
+vomit_many,no_eat	vomit_many,no_eat	cat	貓今天吐了四次，連水都吐，也都不吃
+breath	breath	cat	請問貓咪趴著肚子一直很用力在呼吸，正常嗎？已經半小時了
+no_eat	no_eat	dog	最近吃比較少欸 平常一碗都吃光 現在剩一半以上
+none	none	dog	剛撿到一隻小狗 看起來健康 想先來檢查晶片
+urine_block	urine_block	cat	請問結紮過的公貓，一整天都沒尿在砂盆裡，蹲了很多次，要急診嗎？
+belly_cat	belly_cat	cat	貓肚子最近越來越大 摸起來脹脹的
+toxin	toxin	dog	我不小心掉了一顆普拿疼 狗狗吃掉了 怎麼辦
+none	none	cat	貓已經好了！謝謝醫生 牠又開始搗蛋了
+eye_red	eye_red	dog	請問狗狗眼睛有點霧霧的混濁，是白內障嗎
+seizure	seizure	dog	今天第三次抽筋了，腳一直划，眼睛翻白
+teeth	teeth	cat	貓吃飯只用一邊咬 飼料一直掉出來
+none	none	dog	停車場在哪裡？我第一次去
+foreign	foreign	dog	他咬壞遙控器 好像吞了一顆電池
+drink_more,weight_loss	drink_more,weight_loss	cat	老貓喝很多水尿很多，然後越來越瘦，也沒換飼料
+collapse	collapse	dog	我媽說狗剛剛在客廳突然倒地，現在站不起來，我們在路上了
+behavior	behavior	cat	原本都用砂盆 這週開始一直尿在床上
+none	none	cat	想問貓咪幾歲可以結紮
+trauma	trauma	dog	散步被大狗咬，脖子一直流血按了十分鐘還在流
+lump	lump	cat	摸到貓脖子旁邊一顆硬硬的 最近好像慢慢變大
+blood_gi,lethargy	blood_gi,lethargy	dog	拉了很多鮮血，整個屁股都是，牠現在精神很差
+none	none	dog	心絲蟲藥這個月要吃了 可以去拿嗎
+limp_severe	limp_severe	cat	貓左後腳都不著地，用三隻腳跳
+bloat,breath	bloat,breath	dog	肚子很快變大 一直作嘔 現在喘很大
+cough	cough	dog	狗咳到吐出一點泡泡，是感冒嗎
+none	none	cat	請問你們可以刷卡嗎
+hind	hind	dog	臘腸剛剛跳沙發下來後腳就軟掉了 拖著走
+urine_blood	urine_blood	dog	狗尿尿顏色粉紅色 好像有血
+heat,breath	breath	dog	車上冷氣壞掉，下車後狗一直狂流口水，喘得很誇張
+none	none	dog	報平安～術後拆線完都很好
+gums,breath	gums,breath	dog	牙齦變紫色然後呼吸很費力！！可以直接過去嗎
+constipation	constipation	dog	狗兩天沒有便便，正常嗎
+birth	birth	dog	第一胎 一直用力 40分鐘了 看到一點點但卡住
+none	none	cat	牠今天整天都正常，就跟你們說一下
+pain	pain	cat	碰牠右後腿就要咬人 平常很乖的
+eye_injury	eye_injury	dog	老狗突然好像看不見，一直撞到東西
+vomit_few	vomit_few	dog	請問狗狗今天吐了一次黃水，其他都正常，需要看醫生嗎
+none	none	dog	請問醫生明天幾點有門診
+vomit_many,lethargy	vomit_many,lethargy	dog	一直吐一直吐 黃水 精神很差
+discharge	discharge	cat	母貓沒結紮，陰部有帶血的分泌物
+toxin	toxin	dog	牠舔到地板上的漂白水 我剛拖完地
+none	none	cat	剛剛那通電話是你們打的嗎
+swelling	swelling	cat	貓下巴腫一塊 昨天還沒有
+breath,lethargy	breath,lethargy	dog	醫生 我家老狗今天晚上一直喘 喘到睡不著 叫牠也不太理
+itch	itch	dog	想問一下有沒有推薦止癢的，牠一直咬尾巴附近，皮膚有點紅
+none	none	dog	想預約幫狗剪指甲
+urine_block	urine_block	dog	狗狗一直抬腳但是尿不出來，只有幾滴
+eye_red	eye_red	dog	眼睛一直流淚 眼角都濕濕的
+none	none	cat	貓昨天打完疫苗，到現在都好好的
+foreign	foreign	cat	我家貓吞了一小段髮圈，現在還沒怎樣，要去醫院嗎？
+lethargy,no_eat	lethargy,no_eat	dog	老狗這幾天精神很差，飯也吃不到平常一半
+blood_gi	blood_gi	cat	貓吐出來的東西有血，紅紅的不是飼料顏色
+none	none	dog	沒什麼事啦 只是想問寄養還有位子嗎
+balance	balance	dog	老狗今天走路會轉圈，站著也晃
+collapse,gums	collapse,gums	dog	倒下去了！！牙齦白白的 我要怎麼抱牠
+jaundice	jaundice	dog	狗牙齦好像變黃色 是正常的嗎
+none	none	cat	第一次帶貓出門，要用什麼外出籠比較好
+heat,breath	breath	cat	貓被關在頂樓小房間一下午，現在張嘴喘，口水一直流
+sneeze	sneeze	dog	狗今天打了好多噴嚏
+trauma	trauma	cat	熱湯打翻燙到貓，背上燙傷一大塊，要怎麼處理
+none	none	dog	驅蟲藥多久吃一次比較好？牠很健康
+weight_loss	weight_loss	cat	貓吃很多卻一直瘦是什麼原因
+seizure	seizure	dog	你好，我們家吉娃娃剛剛發作癲癇，之前沒有過，需要馬上帶去嗎
+ear	ear,itch	dog	狗耳朵一直用腳抓，裡面紅紅的有味道
+none	none	cat	我家貓一歲了，需要做什麼檢查嗎
+gums	gums	dog	不好意思想問 狗牙齦突然很白很白 這要掛急診嗎
+diarrhea	diarrhea	dog	昨天開始拉稀，可是牠還是很有精神 吃飯也正常
+none	none	dog	謝謝昨天值班的護理師 很溫柔
+hind	hind	dog	後腿突然癱軟，只用前腳拖著爬
+urine_blood	urine_blood	cat	母貓最近一直舔下面，尿塊變很多小小顆
+none	none	cat	剛剛嚇一跳以為牠不見，結果在紙箱裡睡覺
+eye_injury	eye_injury	cat	貓眼睛被樹枝戳到 黑眼珠上面有一條白白的
+prolapse	prolapse	cat	小貓肛門那邊有一小團紅肉跑出來，縮不回去
+none	none	dog	請問收據可以補開嗎
+bloat	bloat	dog	阿姨問一下喔，狗狗一直要吐都沒吐出東西，肚子看起來脹脹的
+limp_mild	limp_mild	cat	貓走路有點一拐一拐，還是會跳上沙發
+none	none	dog	十三歲的老狗 想安排年度健檢
+drink_more	drink_more	dog	狗狗水碗一直空 尿量也變很多 這樣是正常的嗎
+birth	birth	dog	請問狗生到一半停了兩個半小時，正常嗎
+none	none	cat	想問晶片登記要帶什麼
+behavior	behavior	dog	老狗最近晚上不睡 一直走來走去 白天都在睡
+vomit_many	vomit_many	cat	請問貓24小時內吐三次需要掛號嗎？吐的都是飼料
+nosebleed	nosebleed	cat	貓鼻孔滴血，牠沒有跌倒也沒打架
+none	none	dog	牠跟昨天一樣好好的，藥也都有吃
+belly_cat	belly_cat	cat	請問貓肚子圓圓脹脹的，是胖還是有問題？
+none	none	cat	請問今天晚上急診要等很久嗎

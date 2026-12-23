@@ -1,1 +1,103 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PawPrep 毛孩看診前助手｜瀏覽器驗證</title><style>body{font:18px/1.65 Microsoft JhengHei,sans-serif;margin:5vw auto;padding:0 5vw;max-width:940px;color:#183738;background:#f8f8ef}article{display:grid;grid-template-columns:100px 1fr 2fr;gap:16px;padding:20px 0;border-top:1px solid #8ca59b;white-space:pre-line}b,a{color:#046454}@media(max-width:650px){article{display:block}span{display:block;margin:.5em 0}}</style><a href="index.html">← 返回操作</a><h1>PawPrep 毛孩看診前助手</h1><p>Chrome 離線操作 · 合成輸入與實際輸出節錄。正常指一般操作情境，沒有健康判定含義。</p><article><b>正常</b><span>口臭</span><span>這幾天預約門診</span></article><article><b>異常</b><span>牠今天牙齦變紫</span><span>立即送急診</span></article><article><b>無法辨識</b><span>咕嘰</span><span>尚未可靠辨識症狀，不能排除急症，請聯絡獸醫</span></article><article><b>缺資料</b><span>未輸入</span><span>尚未輸入症狀</span></article><p>本作品提供之資訊僅供輔助參考，不能取代獸醫師之診斷、治療或專業建議。貓犬之健康與營養需求可能因個體狀況而異，如有健康疑慮或需要調整飲食與照護方式，請諮詢合格獸醫師。</p></html>
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PawPrep 的 AI 判讀怎麼測的</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    main { max-width: 860px; margin: 0 auto; padding: 28px 24px 48px; }
+    h2 { margin-top: 32px; }
+    table { width: 100%; border-collapse: collapse; background: #fff; }
+    th, td { border: 1px solid var(--line); padding: 8px 12px; text-align: left; vertical-align: top; }
+    th { background: var(--tint); }
+    td.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .scroll { overflow-x: auto; }
+    code { font-family: Consolas, "Noto Sans TC", monospace; }
+    .scroll + p { margin-top: 12px; }
+    @media (max-width: 600px) { main { padding: 20px 14px 40px; } th, td { padding: 6px 7px; font-size: 15px; } td.num { white-space: normal; } }
+  </style>
+</head>
+<body>
+  <p class="advice-note">本作品提供之資訊僅供輔助參考，不能取代獸醫師之診斷、治療或專業建議。貓犬之健康與營養需求可能因個體狀況而異，如有健康疑慮或需要調整飲食與照護方式，請諮詢合格獸醫師。</p>
+  <main>
+    <p><a href="index.html">回到操作畫面</a></p>
+    <h1>AI 判讀怎麼測的</h1>
+    <p>飼主的話都是 AI 模擬的，還沒有用真實病例測過。下面每一批都只算第一次測的成績，看過題目之後再改對的不算。</p>
+    <h2>第一批：160 句，看讀得準不準</h2>
+    <p>一個 AI 寫、另一個 AI 獨立標答案，兩邊都沒看過訓練資料。64 句是急症。同一批句子分別給「只比對關鍵字」和「關鍵字加手機上的模型」讀。</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>指標</th><th>只比對關鍵字</th><th>關鍵字加模型</th></tr></thead>
+        <tbody>
+          <tr><td>急症敏感度（有亮紅燈）</td><td class="num">60.9%（39/64）</td><td class="num">95.3%（61/64）</td></tr>
+          <tr><td>症狀召回率（有抓到）</td><td class="num">54.5%（73/134）</td><td class="num">97.0%（130/134）</td></tr>
+          <tr><td>非急症誤報（亮了紅燈）</td><td class="num">0%（0/96）</td><td class="num">7.3%（7/96）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>第二批、第三批：120 句新題，看急迫度對不對</h2>
+    <p>補好難產、站不穩、幼犬幼貓這幾條規則後，請另一個沒看過規則的 AI 照獸醫手冊寫題目和答案，含錯字、台語用字、停車和門診時間這類一般問題。第二批測完修一次，再換第三批新題。</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>第一次測的成績</th><th>第二批 60 句</th><th>第三批 60 句</th><th>合計</th></tr></thead>
+        <tbody>
+          <tr><td>急症有亮紅燈</td><td class="num">22/24</td><td class="num">23/24</td><td class="num">45/48（94%）</td></tr>
+          <tr><td>不急卻亮紅燈</td><td class="num">4/36</td><td class="num">4/36</td><td class="num">8/72（11%）</td></tr>
+          <tr><td>該一天內就診的有排到</td><td class="num">11/14</td><td class="num">14/14</td><td class="num">25/28（89%）</td></tr>
+          <tr><td>四個等級完全一致</td><td class="num">45/60</td><td class="num">51/60</td><td class="num">96/120（80%）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>第一次漏掉的三句急症：兩個月幼犬「又拉賽　有血」、三週大幼貓全身發冷、狗走路「歪腰歪腰的像喝醉」。誤亮的像「好停車嗎　我開休旅車」、「打哈欠我都快暈倒」。這些都補好了，三批重跑急症 112 句全亮，不急的 168 句誤亮 1 句；題目已經看過，這個成績只用來確認沒有改壞。</p>
+
+    <h2>分級規則和出處</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>情況</th><th>怎麼排</th><th>出處</th></tr></thead>
+        <tbody>
+          <tr><td>明顯用力超過 30 分鐘、兩隻間隔超過 2 小時、4 小時還沒有第一隻、生之前流深綠色分泌物</td><td>立即送急診</td><td><a href="https://www.merckvetmanual.com/reproductive-system/reproductive-diseases-of-the-female-small-animal/dystocia-in-small-animals">Merck，Dystocia</a></td></tr>
+          <tr><td>看得到小狗小貓卻卡住</td><td>立即送急診</td><td>手冊沒有寫幾分鐘，這裡取保守做法</td></tr>
+          <tr><td>站不穩、往一邊繞圈、歪頭</td><td>立即送急診</td><td><a href="https://www.msdvetmanual.com/multimedia/table/when-to-see-a-veterinarian">MSD，何時就醫</a>；<a href="https://vcahospitals.com/know-your-pet/vestibular-disease-in-dogs">VCA，Vestibular Disease</a></td></tr>
+          <tr><td>未滿 6 個月或疫苗沒打完，吐或拉肚子</td><td>先打電話，24 小時內就診</td><td><a href="https://vcahospitals.com/know-your-pet/parvovirus-in-dogs">VCA，Parvovirus</a>；<a href="https://vcahospitals.com/know-your-pet/feline-panleukopenia">VCA，Feline Panleukopenia</a></td></tr>
+          <tr><td>同上，再加沒精神、不吃、帶血，或又吐又拉</td><td>立即送急診</td><td><a href="https://vcahospitals.com/know-your-pet/vomiting-in-dogs">VCA，Vomiting in Dogs</a></td></tr>
+          <tr><td>停車、門診時間、費用</td><td>不分級，請飼主直接問醫院</td><td></td></tr>
+          <tr><td>問「可以吃巧克力嗎」，還沒吃</td><td>提醒先不要給</td><td><a href="https://www.msdvetmanual.com/multimedia/table/when-to-see-a-veterinarian">MSD</a>；已經吃到照急症算</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>模型長什麼樣子</h2>
+    <p>一個 53 萬參數的小型神經網路，檔案 690 KB，跟著網頁一起下載，在瀏覽器裡跑。筆電上分析一句話約 0.2 毫秒，沒有網路也能用。</p>
+    <div class="scroll">
+      <table>
+        <tbody>
+          <tr><th>輸入</th><td>飼主寫的話，切成一個一個子句</td></tr>
+          <tr><th>特徵</th><td>1 到 3 字的字串片段，加上身體部位、排泄物、顏色、狀態等詞</td></tr>
+          <tr><th>網路</th><td>兩層全連接，輸出 42 類症狀各自的機率</td></tr>
+          <tr><th>訓練資料</th><td>2,666 句飼主說法，加上主詞、時間、語氣變化擴增成 29,579 句</td></tr>
+          <tr><th>另外把關</th><td>危急字詞的規則同時比對；「沒有吐」「食慾很好」這類句子先排除</td></tr>
+          <tr><th>輸出</th><td>症狀、時間、次數、沒有發生的事，每一項都標回原話；急症症狀亮紅燈</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>例子</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>飼主寫的</th><th>讀到的</th></tr></thead>
+        <tbody>
+          <tr><td>昨天吐了兩次，沒有拉肚子。今天蹲在砂盆很久，卻尿不出來。</td><td>今天尿不出來（急症）；昨天嘔吐兩次；沒有拉肚子</td></tr>
+          <tr><td>狗狗今天軟趴趴的，飼料聞一聞就走掉，還挫賽。</td><td>今天精神變差、不吃、拉肚子</td></tr>
+          <tr><td>牠一直抓耳朵，甩頭甩不停。</td><td>耳朵不舒服（抓耳朵、甩頭不停）</td></tr>
+          <tr><td>嘴巴裡垂著一條毛線，扯不出來。</td><td>吞下異物（急症），提醒不要用手拉</td></tr>
+          <tr><td>沒有吐也沒有拉肚子，精神很好。</td><td>沒有嘔吐、沒有拉肚子</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>題目和程式：<code>ml/blind.tsv</code>、<code>ml/new60.tsv</code>、<code>ml/new60b.tsv</code>，跑 <code>tests/blind.js</code>、<code>tests/new60.js</code>。開發時另外用 265 句調整設定（<code>ml/holdout.tsv</code>）。分級還沒有請獸醫師逐條看過。</p>
+    <p>分級對照 <a href="https://www.msdvetmanual.com/multimedia/table/when-to-see-a-veterinarian">MSD 獸醫手冊「何時就醫」</a>和 <a href="https://www.avma.org/resources/pet-owners/emergencycare/13-animal-emergencies-require-immediate-veterinary-consultation-andor-care">AVMA 13 種急症</a>；熱量係數照 <a href="https://www.merckvetmanual.com/management-and-nutrition/nutrition-small-animals/nutritional-requirements-of-small-animals">Merck 獸醫手冊</a>。</p>
+  </main>
+</body>
+</html>

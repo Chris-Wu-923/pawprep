@@ -4,249 +4,206 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PawPrep 毛孩看診前助手</title>
-  <meta name="description" content="狗貓體態評分、每日熱量估算、症狀初篩與看診摘要。預設離線，連線需同意，不是診斷工具。">
+  <meta name="description" content="用自己的話說出貓狗的狀況，手機裡的 AI 整理成獸醫看得懂的摘要，危急症狀馬上提醒。">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body data-species="dog">
+<body data-species="dog" data-view="symptoms">
   <a class="skip" href="#main">跳到主要內容</a>
 
   <header class="top">
     <div class="wrap top-inner">
       <div class="brand">
         <svg class="logo" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-          <circle cx="24" cy="30" r="9"></circle>
-          <circle cx="12" cy="19" r="4.5"></circle>
-          <circle cx="20" cy="11" r="4.5"></circle>
-          <circle cx="28" cy="11" r="4.5"></circle>
-          <circle cx="36" cy="19" r="4.5"></circle>
+          <circle cx="24" cy="31" r="10"></circle>
+          <circle cx="10.5" cy="21" r="5"></circle>
+          <circle cx="18.5" cy="10.5" r="5"></circle>
+          <circle cx="29.5" cy="10.5" r="5"></circle>
+          <circle cx="37.5" cy="21" r="5"></circle>
         </svg>
-        <div>
-          <h1>PawPrep 毛孩看診前助手</h1>
-          <p class="tagline">看醫生前花 3 分鐘，把狀況整理好</p>
-        </div>
+        <p><b>PawPrep</b><span>毛孩看診前助手</span></p>
       </div>
-      <button type="button" class="btn danger" id="emergencyBtn">現在就很緊急？</button>
+      <nav class="tabs" role="tablist" aria-label="步驟">
+        <button type="button" role="tab" data-tab="symptoms" aria-controls="panel-symptoms">說狀況</button>
+        <button type="button" role="tab" data-tab="pet" aria-controls="panel-pet">補背景</button>
+        <button type="button" role="tab" data-tab="summary" aria-controls="panel-summary">給獸醫</button>
+      </nav>
+      <div class="species-switch" role="group" aria-label="物種">
+        <button type="button" data-species="dog" aria-pressed="true">狗</button>
+        <button type="button" data-species="cat" aria-pressed="false">貓</button>
+      </div>
+      <button type="button" class="btn alarm" id="emergencyBtn">很緊急</button>
     </div>
-  </header><aside style="max-width:1150px;margin:10px auto;padding:10px 16px;font:15px/1.55 Microsoft JhengHei,sans-serif;background:#edf7f4;color:#163d39;border-left:4px solid #22796e">本作品提供之資訊僅供輔助參考，不能取代獸醫師之診斷、治療或專業建議。貓犬之健康與營養需求可能因個體狀況而異，如有健康疑慮或需要調整飲食與照護方式，請諮詢合格獸醫師。 <a style="color:#145f54;font-weight:bold" href="results.html">查看四種測試結果 ↗</a></aside>
+  </header>
 
-  <div class="notice" role="note">
-    <div class="wrap">
-      <strong>非醫療診斷，緊急狀況請直接就醫</strong>
-    </div>
-  </div>
+  <p class="advice-note" role="note">本作品提供之資訊僅供輔助參考，不能取代獸醫師之診斷、治療或專業建議。貓犬之健康與營養需求可能因個體狀況而異，如有健康疑慮或需要調整飲食與照護方式，請諮詢合格獸醫師。</p>
 
   <main id="main" class="wrap">
-    <nav class="tabs" id="tabs" role="tablist" aria-label="步驟">
-      <button type="button" role="tab" data-tab="pet" aria-controls="panel-pet"><span class="step">1</span>基本資料</button>
-      <button type="button" role="tab" data-tab="body" aria-controls="panel-body"><span class="step">2</span>體態</button>
-      <button type="button" role="tab" data-tab="food" aria-controls="panel-food"><span class="step">3</span>每日熱量</button>
-      <button type="button" role="tab" data-tab="trend" aria-controls="panel-trend"><span class="step">4</span>體重趨勢</button>
-      <button type="button" role="tab" data-tab="symptoms" aria-controls="panel-symptoms"><span class="step">5</span>AI 症狀</button>
-      <button type="button" role="tab" data-tab="summary" aria-controls="panel-summary"><span class="step">6</span>看診摘要</button>
-    </nav>
-
-    <p class="sticky-level" id="stickyLevel" hidden></p>
-
-    <!-- 1 基本資料 -->
-    <section class="panel" id="panel-pet" data-panel="pet" role="tabpanel">
-      <h2>先認識一下牠</h2>
-      <div class="species-switch" role="group" aria-label="物種">
-        <button type="button" class="species" data-species="dog" aria-pressed="true">狗</button>
-        <button type="button" class="species" data-species="cat" aria-pressed="false">貓</button>
-      </div>
-
-      <div class="grid">
-        <label class="field">
-          <span>名字（可以不填）</span>
-          <input type="text" id="petName" maxlength="20" autocomplete="off" placeholder="例如：豆花">
-        </label>
-        <div class="field">
-          <span>年齡</span>
-          <div class="inline">
-            <input type="number" id="ageYears" min="0" max="30" inputmode="numeric" aria-label="歲">
-            <span class="suffix">歲</span>
-            <input type="number" id="ageMonths" min="0" max="11" inputmode="numeric" aria-label="個月">
-            <span class="suffix">個月</span>
-          </div>
+    <!-- 說狀況 -->
+    <section class="view talk" id="panel-symptoms" data-panel="symptoms" role="tabpanel">
+      <div class="input-col">
+        <h1>牠怎麼了？</h1>
+        <p class="lead">像傳訊息給朋友那樣寫就好：什麼時候開始、幾次、有沒有吃喝拉撒。</p>
+        <textarea id="freeText" maxlength="600" rows="4" aria-label="描述毛孩的狀況" placeholder="例如：從昨天晚上開始吐，吐了兩次，今天不太想吃"></textarea>
+        <div class="examples" aria-label="範例">
+          <button type="button" class="chip" data-kind="cat" data-example="昨天吐了兩次，沒有拉肚子。今天蹲在砂盆很久，卻尿不出來。">貓在砂盆蹲很久</button>
+          <button type="button" class="chip" id="sampleText" data-kind="dog" data-example="狗狗今天軟趴趴的，飼料聞一聞就走掉，還挫賽。">狗狗軟趴趴不吃</button>
+          <button type="button" class="chip" data-kind="dog" data-example="牠一直抓耳朵，甩頭甩不停。">一直抓耳朵</button>
+          <button type="button" class="chip" data-kind="dog" data-example="三個月大的小狗，疫苗還沒打完，今天拉肚子，精神還可以。">幼犬拉肚子</button>
         </div>
-        <label class="field">
-          <span>體重</span>
-          <div class="inline">
-            <input type="number" id="weight" min="0.3" max="100" step="0.1" inputmode="decimal" placeholder="例如 5.2">
-            <span class="suffix">公斤</span>
-          </div>
-        </label>
-        <fieldset class="field">
-          <legend>性別</legend>
+        <button type="button" class="btn primary big" id="parseBtn">整理給獸醫</button>
+        <fieldset class="duration">
+          <legend>開始多久了</legend>
           <div class="pills">
-            <label class="pill"><input type="radio" name="sex" value="male"><span>公</span></label>
-            <label class="pill"><input type="radio" name="sex" value="female"><span>母</span></label>
+            <label class="pill"><input type="radio" name="duration" value="today"><span>今天</span></label>
+            <label class="pill"><input type="radio" name="duration" value="1-2d"><span>1–2 天</span></label>
+            <label class="pill"><input type="radio" name="duration" value="3-7d"><span>3–7 天</span></label>
+            <label class="pill"><input type="radio" name="duration" value="7d+"><span>超過一週</span></label>
           </div>
         </fieldset>
-        <fieldset class="field">
-          <legend>結紮了嗎</legend>
-          <div class="pills">
-            <label class="pill"><input type="radio" name="neutered" value="yes"><span>已結紮</span></label>
-            <label class="pill"><input type="radio" name="neutered" value="no"><span>還沒</span></label>
+        <details class="manual">
+          <summary>AI 沒抓到的，從清單補勾</summary>
+          <div id="symptomList" class="sym-list"></div>
+        </details>
+        <details class="cloud" id="cloudFields" hidden>
+          <summary>本機測試：加上雲端模型判讀</summary>
+          <label>模型
+            <select id="provider"><option value="local">只用手機上的模型</option><option value="gemini">Gemini</option><option value="openai">OpenAI</option></select>
+          </label>
+          <label>一次性金鑰<input type="password" id="secret" maxlength="512" autocomplete="off"></label>
+          <label class="check"><input type="checkbox" id="consent"><span>我同意把物種和上面的文字送給所選服務</span></label>
+        </details>
+      </div>
+
+      <div class="result-col">
+        <div id="emptyState" class="empty">
+          <h2>寫好後，這裡會出現</h2>
+          <ol>
+            <li><b>要不要現在就去醫院</b>尿不出來、呼吸很喘這類危急狀況，打字的當下就會提醒。</li>
+            <li><b>AI 讀到的重點</b>症狀、時間、次數、沒有發生的事，每一項都標回你寫的原文。</li>
+            <li><b>給獸醫的一頁摘要</b>中英對照，可以複製貼到動物醫院的 LINE。</li>
+          </ol>
+          <p>文字只在這台手機裡分析，不需要帳號。</p>
+        </div>
+        <section id="triageResult" class="triage" aria-live="polite" hidden></section>
+        <div id="parseResult" class="reading" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 補背景 -->
+    <section class="view pet" id="panel-pet" data-panel="pet" role="tabpanel" hidden>
+      <div class="col">
+        <h2>基本資料</h2>
+        <div class="grid">
+          <label class="field wide"><span>名字</span><input type="text" id="petName" maxlength="20" autocomplete="off" placeholder="例如：豆花"></label>
+          <div class="field"><span>年齡</span>
+            <div class="inline">
+              <input type="number" id="ageYears" min="0" max="30" inputmode="numeric" aria-label="歲"><span>歲</span>
+              <input type="number" id="ageMonths" min="0" max="11" inputmode="numeric" aria-label="個月"><span>個月</span>
+            </div>
           </div>
-        </fieldset>
-        <label class="field wide">
-          <span>平常吃什麼（可以不填）</span>
-          <input type="text" id="diet" maxlength="80" autocomplete="off" placeholder="例如：成貓乾糧＋每天一包肉泥">
-        </label>
-      </div>
-      <div class="actions">
-        <button type="button" class="btn primary" data-go="body">下一步：體態</button>
-      </div>
-    </section>
+          <label class="field"><span>體重</span>
+            <div class="inline"><input type="number" id="weight" min="0.3" max="100" step="0.1" inputmode="decimal"><span>公斤</span></div>
+          </label>
+          <fieldset class="field"><legend>性別</legend>
+            <div class="pills">
+              <label class="pill"><input type="radio" name="sex" value="male"><span>公</span></label>
+              <label class="pill"><input type="radio" name="sex" value="female"><span>母</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="field"><legend>結紮</legend>
+            <div class="pills">
+              <label class="pill"><input type="radio" name="neutered" value="yes"><span>已結紮</span></label>
+              <label class="pill"><input type="radio" name="neutered" value="no"><span>未結紮</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="field wide"><legend>疫苗</legend>
+            <div class="pills">
+              <label class="pill"><input type="radio" name="vaccine" value="yes"><span>已打完</span></label>
+              <label class="pill"><input type="radio" name="vaccine" value="no"><span>還沒打完</span></label>
+            </div>
+          </fieldset>
+          <label class="field wide"><span>平常吃什麼</span><input type="text" id="diet" maxlength="80" autocomplete="off" placeholder="例如：成貓乾糧，每天一包肉泥"></label>
+        </div>
 
-    <!-- 2 體態 -->
-    <section class="panel" id="panel-body" data-panel="body" role="tabpanel" hidden>
-      <h2>牠現在胖還是瘦？</h2>
-      <p class="lead">用手摸、用眼睛看，回答三題就會算出體態分數（BCS，9 分制，5 分最理想）。</p>
-      <div id="bcsQuiz" class="quiz"></div>
+        <h2>一天大約要吃多少</h2>
+        <div class="grid">
+          <label class="field wide"><span>生命階段</span><select id="stage"></select></label>
+          <label class="field"><span>飼料熱量（包裝上）</span>
+            <div class="inline"><input type="number" id="kcal100" min="50" max="700" step="1" inputmode="numeric" placeholder="380"><span>大卡／100 g</span></div>
+          </label>
+          <label class="field check"><input type="checkbox" id="treats"><span>平常有給零食或肉泥</span></label>
+        </div>
+        <div class="box" id="foodResult" aria-live="polite"></div>
+      </div>
 
-      <h3>或直接點分數</h3>
-      <div class="bcs-scale" id="bcsScale" role="group" aria-label="體態分數 1 到 9"></div>
-      <div class="bcs-legend" aria-hidden="true">
-        <span>過瘦</span><span>理想</span><span>過重</span><span>肥胖</span>
-      </div>
-      <div class="result" id="bcsResult" aria-live="polite">
-        <p class="muted">回答上面三題，或直接點一個分數。</p>
-      </div>
-      <div class="actions">
-        <button type="button" class="btn" data-go="pet">上一步</button>
-        <button type="button" class="btn primary" data-go="food">下一步：每日熱量</button>
-      </div>
-    </section>
+      <div class="col">
+        <h2>體態分數（9 分制）</h2>
+        <p class="lead">摸肋骨、從上面看腰、從側面看肚子，答三題就有分數。</p>
+        <div id="bcsQuiz" class="quiz"></div>
+        <div class="bcs-scale" id="bcsScale" role="group" aria-label="體態分數 1 到 9"></div>
+        <div class="box" id="bcsResult" aria-live="polite"><p>答完三題，或直接點一個分數。</p></div>
 
-    <!-- 3 熱量 -->
-    <section class="panel" id="panel-food" data-panel="food" role="tabpanel" hidden><p class="warn">估算示例，不是餵食或減重指示，請帶給獸醫確認</p>
-      <h2>一天大概該吃多少？</h2>
-      <p class="lead">用體重、生命階段和體態估算。這是起始參考，最後以獸醫建議和體重變化為準。</p>
-      <div class="grid">
-        <label class="field wide">
-          <span>生命階段</span>
-          <select id="stage"></select>
-        </label>
-        <label class="field">
-          <span>飼料熱量（看包裝，可以不填）</span>
-          <div class="inline">
-            <input type="number" id="kcal100" min="50" max="700" step="1" inputmode="numeric" placeholder="例如 380">
-            <span class="suffix">大卡／100 公克</span>
+        <h2>體重紀錄 <strong id="trendTitle"></strong></h2>
+        <form class="toolbar" id="weekly">
+          <input id="newWeight" type="number" min="0.3" max="100" step="0.01" required placeholder="本週體重 kg" aria-label="本週體重（公斤）">
+          <button class="btn primary">記下這週</button>
+          <button class="btn" type="button" id="loadSample">看示範資料</button>
+          <button class="btn" type="button" id="removeWeek">刪掉最後一筆</button>
+          <button class="btn plain" type="button" id="emptyWeeks">清空</button>
+        </form>
+        <p id="weights"></p>
+        <div id="plot" hidden>
+          <div class="metrics" aria-live="polite">
+            <div><span>趨勢體重</span><strong id="estimate"></strong></div>
+            <div><span>每週變化</span><strong id="velocity"></strong></div>
           </div>
-        </label>
-        <label class="field check">
-          <input type="checkbox" id="treats">
-          <span>平常有給零食或肉泥</span>
-        </label>
+          <canvas id="chart" role="img"></canvas>
+          <p id="anomaly"></p>
+          <label class="noise">家用秤的誤差抓多少<input type="range" id="noise" min="10" max="300" step="10" value="50"><output id="noiseValue"></output></label>
+        </div>
       </div>
-      <div class="result" id="foodResult" aria-live="polite"></div>
-      <div class="actions">
-        <button type="button" class="btn" data-go="body">上一步</button>
-        <button type="button" class="btn primary" data-go="trend">下一步：體重趨勢</button>
+
+      <div class="view-actions">
+        <button type="button" class="btn" data-go="symptoms">回到狀況</button>
+        <button type="button" class="btn primary" data-go="summary">看給獸醫的摘要</button>
       </div>
     </section>
 
-    <section class="panel" id="panel-trend" data-panel="trend" role="tabpanel" hidden><p class="warn">估算示例，不是餵食或減重指示，請帶給獸醫確認</p>
-      <div class="section-title"><h2>這週的數字，可信嗎？</h2><strong id="trendTitle"></strong></div>
-      <form class="toolbar" id="weekly">
-        <input id="newWeight" type="number" min="0.3" max="100" step="0.01" required placeholder="本週體重 kg" aria-label="本週體重（公斤）">
-        <button class="btn primary">新增一週</button>
-        <button class="btn" type="button" id="loadSample">載入 10 週示例</button>
-        <button class="btn" type="button" id="removeWeek">復原</button>
-        <button class="btn ghost" type="button" id="emptyWeeks">清空紀錄</button>
-      </form>
-      <div id="plot" hidden>
-        <div class="metrics" aria-live="polite">
-          <div>濾波體重<strong id="estimate"></strong></div><div>每週變化<strong id="velocity"></strong></div><div>正餐試算<strong id="portion"></strong></div>
-        </div>
-        <div class="section-title"><div class="legend"><b>● 卡爾曼估計</b>　<span>○ 家用秤</span>　<em>● 待複測</em></div>
-        <label class="noise">秤重雜訊 σ <input type="range" id="noise" min="10" max="300" step="10" value="50"><output id="noiseValue"></output></label></div>
-        <canvas id="chart" role="img"></canvas>
-        <p id="anomaly"></p><p id="feedNote"></p>
-      </div>
-      <p class="tiny" id="weights"></p>
-      <details><summary>看懂趨勢與試算條件</summary><p>橫軸為週，縱軸為公斤。恆速模型每週先預測體重，再用量測修正體重與週變化率。請確認第一筆讀值，連續異常應重新量測並洽獸醫。</p>
-      <p>原型將每週變化率絕對值低於 0.2% 視為穩定，0.2% 至未滿 1% 時，朝維持體重方向試算最多 3% 的正餐變化。這是展示用參數，尚待獸醫驗證。示例不會寫入摘要。</p></details>
-      <div class="actions"><button class="btn" data-go="food">上一步</button><button class="btn primary" data-go="symptoms">下一步：AI 症狀</button></div>
-    </section>
-
-    <section class="panel" id="panel-symptoms" data-panel="symptoms" role="tabpanel" hidden>
-      <h2>最近哪裡不對勁？</h2>
-
-      <div class="describe">
-        <label class="field wide" for="freeText">
-          <span>先用自己的話說說看</span>
+    <!-- 給獸醫 -->
+    <section class="view summary" id="panel-summary" data-panel="summary" role="tabpanel" hidden>
+      <article id="sbarCard" class="sbar"></article>
+      <aside class="summary-side">
+        <label class="field"><span>想問獸醫的事</span>
+          <textarea id="questions" rows="3" maxlength="300" placeholder="例如：要不要換處方飼料？多久要回診？"></textarea>
         </label>
-        <textarea id="freeText" rows="3" maxlength="2000" placeholder="例如：昨天吐了兩次，今天沒精神，也不想吃"></textarea>
-        <div class="toolbar">
-          <label>解析方式<select id="provider"><option value="demo">Demo · 離線模擬</option><option value="gemini">Live · Gemini</option><option value="openai">Live · OpenAI</option></select></label>
-          <label id="simField">安全測試<select id="simulate"><option value="0">僅用本機結果</option><option value="1">模擬模型回報 1 級</option><option value="2">模擬模型回報 2 級</option><option value="3">模擬模型回報 3 級</option></select></label>
-          <button class="btn" id="sampleText">帶入範例</button>
-          <button class="btn primary" id="parseBtn">整理症狀</button>
-        </div>
-        <div id="liveFields" hidden>
-          <p id="localHelp">要實測 Live，請在作品目錄執行 <code>node live.js</code>，開啟 http://127.0.0.1:8765 再填一次性金鑰。這裡仍可離線整理。</p>
-          <div id="keyFields" hidden>
-            <label>個人測試金鑰（僅用一次）<input type="password" autocomplete="off" id="secret" maxlength="512"></label>
-            <label><input type="checkbox" id="consent"> 我同意將物種和上方原話送給所選服務，可能產生費用。請先移除個資。</label>
-          </div>
-        </div>
-        <div id="guard" role="status"></div>
-        <div id="parseResult" class="parse-result" aria-live="polite"></div>
-      </div>
-
-      <fieldset class="field duration">
-        <legend>症狀開始多久了</legend>
-        <div class="pills">
-          <label class="pill"><input type="radio" name="duration" value="today"><span>今天</span></label>
-          <label class="pill"><input type="radio" name="duration" value="1-2d"><span>1–2 天</span></label>
-          <label class="pill"><input type="radio" name="duration" value="3-7d"><span>3–7 天</span></label>
-          <label class="pill"><input type="radio" name="duration" value="7d+"><span>超過一週</span></label>
-        </div>
-      </fieldset>
-
-      <div class="sym-layout">
-        <div id="symptomList" class="sym-list"></div>
-        <aside class="triage-card level-0" id="triageResult" aria-live="polite"></aside>
-      </div>
-
-      <div class="actions">
-        <button type="button" class="btn" data-go="trend">上一步</button>
-        <button type="button" class="btn primary" data-go="summary">下一步：看診摘要</button>
-      </div>
-    </section>
-
-    <!-- 5 摘要 -->
-    <section class="panel" id="panel-summary" data-panel="summary" role="tabpanel" hidden><p class="warn">估算示例，不是餵食或減重指示，請帶給獸醫確認</p>
-      <h2>雙語看診摘要 · SBAR</h2>
-      <p class="lead">請核對原話和初篩結果，再交給獸醫。急症請直接出發。</p>
-      <label class="field wide">
-        <span>想問獸醫的問題（可以不填）</span>
-        <textarea id="questions" rows="2" maxlength="300" placeholder="例如：要不要換處方飼料？多久回診？"></textarea>
-      </label>
-      <div class="actions">
-        <button type="button" class="btn primary" id="exportBtn">匯出 SBAR</button>
-        <button type="button" class="btn" id="copyBtn">複製摘要</button>
-        <button type="button" class="btn" id="printBtn">列印</button>
-        <button type="button" class="btn ghost" id="resetBtn">全部清空</button>
-      </div>
-      <p class="tiny" id="copyMsg" aria-live="polite"></p>
-      <div class="summary-box">
-        <pre id="summaryText"></pre>
-      </div>
+        <button type="button" class="btn primary big" id="copyBtn">複製，傳給動物醫院</button>
+        <button type="button" class="btn" id="printBtn">列印或存成 PDF</button>
+        <button type="button" class="btn" id="exportBtn">下載文字檔</button>
+        <p id="copyMsg" aria-live="polite"></p>
+        <details><summary>純文字版</summary><pre id="summaryText"></pre></details>
+        <button type="button" class="btn plain" id="resetBtn">全部清空</button>
+      </aside>
     </section>
   </main>
 
+  <dialog id="emergencyDialog" aria-labelledby="emergencyTitle">
+    <h2 id="emergencyTitle">有下面任何一項，現在就出發</h2>
+    <ul id="emergencyList"></ul>
+    <p>路上先打電話給急診動物醫院，說清楚幾點開始、發生什麼事。</p>
+    <div class="dialog-actions">
+      <a id="emergencyMap" class="btn alarm solid" target="_blank" rel="noopener">找附近 24 小時動物醫院</a>
+      <button type="button" class="btn" id="emergencyClose">關閉</button>
+    </div>
+  </dialog>
+
   <footer class="foot">
     <div class="wrap">
-      <p>參賽原型。不是醫療診斷，也不能取代獸醫。</p>
-      <p>預設離線運作。Live 經同意才傳送物種與症狀原文。請在關閉前匯出摘要。</p>
-      <p>本作品為「2026 AI for Pets 創新徵件計畫」參賽作品，不是主辦單位或贊助品牌的官方產品。</p>
+      <span>2026 法國皇家 AI for Pets 創新徵件計畫參賽作品</span>
+      <a href="results.html">AI 判讀怎麼測的</a>
     </div>
   </footer>
 
+  <script src="model.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

@@ -29,7 +29,7 @@ async function infer({provider,key,text,species},send=fetch) {
     data.outputs?.findLast(c=>c.type==='text')?.text):data.choices?.[0]?.message?.content;
   return C.parseModel(answer,species,text);
 }
-const assets={'/':'text/html','/index.html':'text/html','/styles.css':'text/css','/app.js':'text/javascript'};
+const assets={'/':'text/html','/index.html':'text/html','/styles.css':'text/css','/model.js':'text/javascript','/app.js':'text/javascript'};
 function createServer(send) {
   return http.createServer(async(req,res)=>{
     res.setHeader('Cache-Control','no-store');

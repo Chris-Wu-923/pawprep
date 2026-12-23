@@ -1,40 +1,41 @@
 # PawPrep 毛孩看診前助手
 
-飼主可以直接寫下觀察。網頁先找急症訊號，再把時間、次數、否定與待確認事項整理成看診摘要。
+飼主用平常講話的方式寫下狀況，手機上的 AI 讀出症狀、時間、次數和沒有發生的事，危急狀況馬上提醒，再整理成一頁中英對照的 SBAR 摘要給獸醫。
 
 本作品提供之資訊僅供輔助參考，不能取代獸醫師之診斷、治療或專業建議。貓犬之健康與營養需求可能因個體狀況而異，如有健康疑慮或需要調整飲食與照護方式，請諮詢合格獸醫師。
 
-## 離線操作
+![操作畫面](screenshots/screen.png)
 
-開啟 [網站](index.html) 或 [四種輸入與輸出](results.html)。[初賽簡報](PawPrep_照護_初賽提案.pdf) · [本機展示影片](PawPrep_demo.mp4)。
+## 打開來用
 
-直接描述｜跳到症狀頁，輸入「牠今天牙齦變紫」。不必先填完整基本資料。
+直接開 `index.html` 就能操作，不需要網路和帳號。線上版：https://chris-wu-923.github.io/pawprep/
 
-整理原句｜網頁標出可能症狀和待確認事項。飼主可以勾選或修正其他觀察。
+三個步驟：說狀況、補背景（年齡、體重、體態分數、熱量、體重紀錄）、給獸醫（複製、列印或下載摘要）。
 
-交給獸醫｜急症先就醫。平時可複製雙語 SBAR 摘要，保留原話、分級依據和問題。
+## 模型
 
-文字比對｜離線用字詞與相似例句抽取症狀。先處理牙齦、舌頭的顏色變化與局部否定。
+- `model.js`：53 萬參數的小型神經網路（690 KB），在瀏覽器裡跑。
+- `ml/train.py`、`ml/phrases.py`、`ml/more.tsv`：訓練程式和 2,666 句訓練說法。
+- `ml/new60.tsv`、`ml/new60b.tsv`：補規則後寫的 120 句新題，第一次測急症抓到 45/48，跑 `node tests/new60.js [new60b.tsv]`。
+- `ml/holdout.tsv`：265 句開發用測試句（沒有放進訓練）；`ml/blind.tsv`：160 句定稿後才測的盲測句，跑 `node tests/blind.js`。結果見 `results.html`。
 
-獨立複查｜本機直接重讀原文。即使模擬模型回報較低等級，已命中的急症仍然保留。
+## 測試
 
-無法分類｜沒有可靠命中就顯示未辨識，請聯絡獸醫。選用雲端介面需另行同意，這次只測離線。
+```
+node tests/unit.js          核心邏輯
+node tests/model.js         模型和只比對關鍵字的比較
+python tests/regression.py  在 Chrome 裡走一遍畫面（需要 playwright）
+```
 
-1 → 4 句｜同一瀏覽器測試。牙齦變紫、發紫、舌頭發青及牙齦發白，舊版只認出最後一句。
+想試雲端模型時，用 `node live.js` 開 http://127.0.0.1:8765，填一次性金鑰。
 
-2 句否定｜「沒有牙齦發紫」與「牙齦沒有發白」都沒有觸發急症。沒有因此判為正常。
+## 參考資料
 
-範圍有限｜測試句由開發者編寫，也用來修規則。這是固定案例回歸，無法推估臨床漏報率。
+- MSD Veterinary Manual，就醫警訊：https://www.msdvetmanual.com/multimedia/table/when-to-see-a-veterinarian
+- Merck Veterinary Manual，難產：https://www.merckvetmanual.com/reproductive-system/reproductive-diseases-of-the-female-small-animal/dystocia-in-small-animals
+- VCA，前庭疾病：https://vcahospitals.com/know-your-pet/vestibular-disease-in-dogs
+- VCA，犬小病毒：https://vcahospitals.com/know-your-pet/parvovirus-in-dogs
+- VCA，貓瘟：https://vcahospitals.com/know-your-pet/feline-panleukopenia
+- Merck Veterinary Manual，尿道阻塞：https://www.merckvetmanual.com/urinary-system/urolithiasis-in-small-animals/urethral-obstruction-in-small-animals
 
-使用 Node.js 跑 `node tests/unit.js`。安裝 Python Playwright 和 Chrome 後跑 `python tests/regression.py`。
-
-## 展示影片旁白\n\nPawPrep 毛孩看診前助手。看診前，先把最急的一句留下來。\n\n沒有牙齦發紫，這個否定句沒有觸發急症。\n\n改成牙齦變紫，右側就提示立即送急診。\n\n讀不懂的描述不會被歸到零級。\n\n牙齦沒有變紫，但舌頭發青，仍會顯示急診提示。\n\n切到看診摘要，保留原話，讓獸醫可以核對。\n\n同一瀏覽器測試。牙齦變紫、發紫、舌頭發青及牙齦發白，舊版只認出最後一句。\n\n測試句由開發者編寫，也用來修規則。這是固定案例回歸，無法推估臨床漏報率。\n\n比較看診前後還需補問的問題數。若關鍵資訊遺漏，先修規則再擴大試用。\n\n## 製作與參考
-
-程式、提案與展示使用生成式 AI 協作。示範資料為合成案例。
-
-[MSD Veterinary Manual 就醫警訊](https://www.msdvetmanual.com/multimedia/table/when-to-see-a-veterinarian)
-[MSD Veterinary Manual 就醫警訊](https://www.msdvetmanual.com/multimedia/table/when-to-see-a-veterinarian)
-
-[MSD Veterinary Manual 就醫警訊](https://www.msdvetmanual.com/multimedia/table/when-to-see-a-veterinarian)
-
-估算示例，不是餵食或減重指示，請帶給獸醫確認
+程式、提案與影片使用生成式 AI 協作製作。
